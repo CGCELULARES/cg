@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CG Celulares</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#111;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:450px;
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,.3);
+}
+
+.logo{
+    text-align:center;
+    font-size:32px;
+    color:#d40000;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+p{
+    text-align:center;
+    color:#555;
+    margin-bottom:25px;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input, select, textarea{
+
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+
+}
+
+textarea{
+    resize:none;
+}
+
+button{
+
+    width:100%;
+    margin-top:25px;
+    padding:15px;
+    border:none;
+    border-radius:8px;
+    background:#25D366;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+
+}
+
+button:hover{
+
+    background:#128C7E;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">
+CG Celulares
+</div>
+
+<p>
+Escolha seu produto e faça seu pedido.
+</p>
+
+
+<form id="pedido">
+
+
+<label>Nome</label>
+<input type="text" id="nome" required>
+
+
+<label>Telefone</label>
+<input type="tel" id="telefone" required>
+
+
+<label>Cidade</label>
+<input type="text" id="cidade" required>
+
+
+<label>Endereço</label>
+<input type="text" id="endereco">
+
+
+<label>Produto desejado</label>
+
+<select id="celular" required>
+
+<option value="">
+Selecione o produto
+</option>
+
+</select>
+
+
+<label>Forma de pagamento</label>
+
+<select id="pagamento">
+
+<option>PIX</option>
+<option>Cartão</option>
+<option>Dinheiro</option>
+
+</select>
+
+
+<label>Observações</label>
+
+<textarea id="obs" rows="4"></textarea>
+
+
+<button type="submit">
+Enviar Pedido pelo WhatsApp
+</button>
+
+
+</form>
+
+</div>
+<script>
+
+const produtos = [
+
+["Galaxy A36 5G 256GB | 8GB RAM","R$ 1.670"],
+["Honor X6s 128/4","R$ 720"],
+["Redmi A5 64GB","R$ 720"],
+["Redmi A5 128GB","R$ 810"],
+["Redmi 12 128/8GB","R$ 810"],
+["Redmi 15C 128GB","R$ 860"],
+["Redmi 15C 256GB","R$ 1.100"],
+["Redmi A7 Pro 128GB","R$ 860"],
+["Redmi 15 256GB","R$ 1.240"],
+["Note 14 256GB","R$ 1.270"],
+["Note 14s 256/8","R$ 1.370"],
+["Note 14 Pro 4G 256/8","R$ 1.590"],
+["Note 15 4G 256/8","R$ 1.360"],
+["Note 15 4G 128GB","R$ 1.210"],
+["Note 15 Pro 256/8","R$ 1.750"],
+["Note 15 Pro 5G 256/8","R$ 2.050"],
+["Note 15 Pro 5G 512/8GB","R$ 2.130"],
+["Note 15 5G 256/8","R$ 1.650"],
+["Note 15 Pro+ 512GB","R$ 2.560"],
+
+["C71 128/4","R$ 810"],
+["C75 256/8","R$ 940"],
+["X6 512/12 IND","R$ 1.380"],
+["C81 Pro 128/4","R$ 850"],
+["C85 256/8","R$ 1.100"],
+["M6 Pro 256/8","R$ 1.270"],
+
+["X8 Pro 256/8","R$ 2.310"],
+["X8 Pro 512/8","R$ 2.420"],
+["X8 Pro 512/12","R$ 2.530"],
+["X8 Pro Max 512/12","R$ 3.250"],
+
+["Mi 15T Pro 256/12","R$ 3.740"],
+["Mi 15T Pro 512/12","R$ 4.240"],
+["Mi 15 512/12","R$ 4.380"],
+
+["Note 60X 128/4","R$ 790"],
+["C61 256/8","R$ 1.100"],
+["Note 70 128/4","R$ 890"],
+["Note 70 256","R$ 1.020"],
+
+["C85 Pro 256/8","R$ 1.710"],
+
+["Itel A90","R$ 880"],
+["Infinix Hot 50i","R$ 870"],
+
+["iPhone 15 128GB","R$ 4.240"],
+["iPhone 16 128GB","R$ 4.730"],
+["iPhone 17 128GB","R$ 5.670"],
+["iPhone 17 Pro 256GB","R$ 7.150"],
+["iPhone 17 Pro Max 256GB","R$ 7.480"],
+["iPhone 17 Pro Max Silver/Azul 256GB","R$ 7.590"],
+["iPhone 17 Pro Max 1TB","R$ 11.110"],
+
+["Amazfit Bip 5","R$ 410"],
+["Huawei Band 10","R$ 290"],
+["Redmi Watch 5 Active","R$ 220"],
+
+["HTV 8","R$ 1.040"],
+["PS5 Slim Digital","R$ 4.020"],
+["JBL Boombox 4","R$ 2.920"],
+["Audisat X120","R$ 980"],
+
+["Redmi Pad 2 256/8","R$ 1.490"],
+["Tablet Infantil Cidea 256/8","R$ 490"],
+["Tablet Infantil ATOUCH 256/8","R$ 450"]
+
+];
+
+
+const select = document.getElementById("celular");
+
+
+produtos.forEach(produto=>{
+
+let option = document.createElement("option");
+
+option.value = produto[0] + " - " + produto[1];
+
+option.textContent = produto[0] + " — " + produto[1];
+
+select.appendChild(option);
+
+});
+document.getElementById("pedido").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+
+const numero="5567993041486";
+
+
+const nome=document.getElementById("nome").value;
+
+const telefone=document.getElementById("telefone").value;
+
+const cidade=document.getElementById("cidade").value;
+
+const endereco=document.getElementById("endereco").value;
+
+const celular=document.getElementById("celular").value;
+
+const pagamento=document.getElementById("pagamento").value;
+
+const obs=document.getElementById("obs").value;
+
+
+
+let mensagem = 
+`*NOVO PEDIDO CG CELULARES*
+
+👤 Nome: ${nome}
+
+📞 Telefone: ${telefone}
+
+🏙 Cidade: ${cidade}
+
+📍 Endereço: ${endereco}
+
+📱 Produto:
+${celular}
+
+💳 Pagamento:
+${pagamento}
+
+📝 Observações:
+${obs}`;
+
+
+
+window.open(
+`https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`
+);
+
+
+});
+
+
+</script>
+
+</body>
+</html>
